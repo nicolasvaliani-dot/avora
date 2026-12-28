@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avora, vuelos privados desde Buenos Aires</title>
+<meta name="description" content="Vuelos privados y experiencias aéreas desde Buenos Aires en un Piper PA-28. Punta del Este, Mar del Plata, Tandil, Rosario y más.">
+<meta name="theme-color" content="#f3f0e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00364a;--orange:#fa5603;--paper:#f3f0e9;--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.77,0,.175,1);--pad:clamp(18px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--navy);line-height:1.4;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,video,canvas{display:block}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.x{font-stretch:125%;font-weight:850;text-transform:uppercase;letter-spacing:-.025em;line-height:.9}
+.sw{display:block}.sw .wd{display:inline-block;white-space:nowrap}.sw .c{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .015em .04em;margin-top:-.12em}.sw .c>i{display:inline-block;font-style:inherit}
+
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);color:var(--navy);opacity:0;transition:color .3s,opacity .6s,transform .6s var(--io)}
+.on .top{opacity:1}.top.w{color:#fff}.top.hide{transform:translateY(-110%)}
+.top b{font-style:italic;font-size:22px;font-weight:900;font-stretch:125%}
+.top nav{display:flex;gap:clamp(16px,2.4vw,36px);font-weight:600;font-size:15px}
+
+.wa{position:fixed;right:var(--pad);bottom:26px;z-index:50;width:64px;height:64px;border-radius:50%;background:#25d366;display:grid;place-items:center;transform:scale(0);transition:transform .6s var(--out)}
+.on .wa{transform:none}.on .wa:hover{transform:scale(1.12) rotate(-8deg)}.on .wa.off{transform:scale(0)}
+.wa svg{width:54%;height:54%;fill:#fff}
+
+/* portada */
+.hero{height:92vh;height:92svh}.hero .pin{position:relative;height:100%}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.win,.wedge,.solid{position:absolute;inset:0}
+.win video{width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(#00222f66,#00222f00 26%,#00222f00 42%,#00222fc4)}
+.win,.wedge,.solid{clip-path:polygon(0 0,0 0,0 0)}.wedge{background:var(--orange)}.solid{background:var(--navy)}
+.ht{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(26px,4.5vh,50px);color:#fff;opacity:0;transform:translateY(34px);transition:opacity .7s,transform 1s var(--out)}
+.on .ht{opacity:1;transform:none}
+.go{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:18px;padding:17px 28px;margin-top:26px;transition:background .3s,color .3s}.go:hover{background:#fff;color:var(--navy)}
+.ht p{font-size:clamp(20px,2.3vw,34px);font-weight:600;margin-bottom:.35em}
+.ht h1{font-size:clamp(40px,7.7vw,142px);min-height:.95em;display:flex;align-items:flex-end}
+.hrs{padding:0 var(--pad) 20vh}.hrs b{display:block;font-size:clamp(80px,28vw,520px);line-height:.8;color:var(--orange);font-variant-numeric:tabular-nums;margin-left:-.03em}
+.hrs span{display:block;font-size:clamp(22px,3vw,46px);font-weight:600;margin-top:.7em}
+
+/* la voz */
+.voz{padding:24vh var(--pad);max-width:1500px;margin:auto}
+.voz p{font-size:clamp(33px,5.7vw,100px);font-weight:700;font-stretch:108%;line-height:1.06;letter-spacing:-.03em}
+.voz p span{opacity:.12;transition:opacity .4s}.voz p span.l{opacity:1}
+.voz footer{margin-top:7vh;font-size:clamp(17px,1.5vw,22px);font-weight:500}
+
+/* maqueta */
+.maq{height:240vh;background:var(--orange)}
+.maq canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.maq canvas:active{cursor:grabbing}
+.mt{position:absolute;left:var(--pad);bottom:clamp(26px,4.5vh,50px);color:var(--navy);pointer-events:none;max-width:36vw}
+.mt h2{font-size:clamp(34px,3.7vw,72px)}
+.mt .go{pointer-events:auto;background:var(--navy)}
+.mt p{font-size:clamp(18px,1.9vw,28px);font-weight:600;margin-top:.5em;font-variant-numeric:tabular-nums}
+.mh{position:absolute;left:var(--pad);top:clamp(80px,12vh,120px);color:var(--navy);font-size:clamp(20px,2.3vw,34px);font-weight:700;line-height:1.15;max-width:12em;pointer-events:none}
+
+/* para qué */
+.why{padding:20vh 0 14vh}
+.why a{display:flex;align-items:center;white-space:nowrap;padding:.12em var(--pad);font-size:clamp(35px,6.3vw,116px);font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1.12;transition:opacity .4s}
+.why:hover a:not(.a),.why.t a:not(.a){opacity:.18}
+.why .ph{flex:none;width:0;margin:0 .13em;height:.86em;overflow:hidden;transition:width .8s var(--out),margin .8s var(--out);position:relative}
+.why .ph img{position:absolute;left:50%;top:50%;width:max(100%,2.6em);height:140%;object-fit:cover;transform:translate(-50%,-50%)}
+.why a.a .ph{width:2.3em;margin:0 .2em}
+
+/* profundidad */
+.depth{height:210vh}
+.depth .pin{background:#c3cad0}
+.depth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 100%}
+.depth h2{position:absolute;left:0;right:0;top:0;text-align:center;font-size:22.5vw;color:var(--orange);line-height:.8;white-space:nowrap}
+.door{display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:clamp(30px,6vw,110px);padding-right:var(--pad)}
+.door figure{height:110vh;overflow:hidden}.door img{width:100%;height:116%;object-fit:cover}
+.door div{padding-bottom:9vh}
+.door p{font-size:clamp(26px,3.5vw,58px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+.door small{display:block;font-size:17px;font-weight:500;margin-top:2.2em;line-height:1.5}
+
+/* mensaje */
+.msg{background:var(--navy);color:#fff;padding:20vh var(--pad) 12vh;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:12vh}
+.msg form{display:grid;grid-template-columns:1.1fr 1fr;gap:6vh clamp(30px,6vw,110px);align-items:end}
+.say{font-size:clamp(30px,4.3vw,76px);font-weight:750;font-stretch:106%;letter-spacing:-.035em;line-height:1.1;align-self:start;overflow-wrap:anywhere}
+.say em{font-style:normal;color:#ff7a33}.say em.no{opacity:.45}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}.fl .all{grid-column:1/-1}
+.fl label{display:block;font-size:15px;font-weight:600;color:#b8cdd5}
+.fl input,.fl select{display:block;width:100%;height:50px;margin-top:4px;font:600 20px Archivo,sans-serif;color:#fff;background:none;border:0;border-bottom:2px solid #5f8494;border-radius:0;-webkit-appearance:none;appearance:none;padding:0;color-scheme:dark;text-align:left;transition:border-color .3s}
+.fl input::-webkit-date-and-time-value{text-align:left}.fl input::placeholder{color:#7f9fac}
+.fl input:focus,.fl select:focus{outline:0;border-color:var(--orange)}.fl option{color:var(--navy);background:#fff}
+.send{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;height:68px;border:0;background:#25d366;color:#00222f;font:750 20px Archivo,sans-serif;cursor:pointer;transition:background .3s}
+.send:hover{background:#fff}.send svg{width:28px;height:28px;fill:currentColor}
+.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 40px;font-size:15px;color:#b8cdd5}
+
+@media(max-width:800px){
+ .top nav a:nth-child(2){display:none}
+ .ht h1{font-size:12.2vw;min-height:1.85em}
+ .wa{width:60px;height:60px;bottom:20px}
+ .ht{bottom:34px}.ht .go{font-size:17px;padding:16px 22px;margin-top:20px}.mt{bottom:26px}.mt .go{font-size:17px;padding:16px 22px;margin-top:16px}
+ .voz{padding-block:16vh}.why{padding:14vh 0 12vh}.msg{padding:14vh var(--pad) 8vh;gap:9vh}.msg form{grid-template-columns:1fr}.maq{height:190vh}.depth{height:170vh}.hrs{padding-bottom:14vh}
+ .why a{flex-wrap:wrap;padding-block:.24em;line-height:1}
+ .why .ph{width:100%!important;height:0;margin:0!important;transition:height .8s var(--out)}.why a.a .ph{height:3.6em;margin-top:.25em!important}.why .ph img{width:100%}
+ .door{grid-template-columns:1fr;padding:0}.door figure{height:92vw;max-height:80vh}.door div{padding:0 var(--pad) 14vh}
+}
+@media(max-width:800px),(max-aspect-ratio:1/1){.mt{max-width:80vw}.mt h2{font-size:8.6vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.hero,.maq,.depth{height:100vh}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<header class="top"><a href="#inicio" aria-label="Avora, inicio"><b>AVORA</b></a><nav><a href="#destinos">Destinos</a><a href="#avion">El avión</a><a href="#hablemos">Hablemos</a></nav></header>
+<a class="wa" href="https://wa.me/5491128154087?text=Hola%20Avora%2C%20quiero%20volar." target="_blank" rel="noopener" aria-label="Escribir a Avora por WhatsApp"><svg><use href="#w"/></svg></a>
+
+<main>
+<section class="hero" id="inicio"><div class="pin">
+  <div class="win"><video src="assets/vuelo.mp4" poster="assets/vuelo.jpg" autoplay muted loop playsinline preload="auto" aria-label="El ala del avión en vuelo junto a un arcoíris"></video></div>
+  <div class="solid"></div><div class="wedge"></div>
+  <div class="ht"><p>Desde Buenos Aires, volá a</p><h1 class="x"><span class="sw" id="hw">Punta del Este</span></h1><a class="go" href="#hablemos">Cotizá tu vuelo</a></div>
+</div></section>
+
+<section class="voz"><p>Primero buscás tu casa. Después encontrás la ruta que hacés siempre, y recién ahí te das cuenta de todas las vueltas que da.</p><footer>Nico, piloto y fundador de Avora</footer></section>
+
+<section class="hrs"><b class="x" id="hn">+115</b><span>horas en el aire, y sumando.</span></section>
+
+<section class="maq" id="destinos"><div class="pin">
+  <canvas id="mapa" role="img" aria-label="Maqueta de la región con rutas desde Buenos Aires a Punta del Este, Mar del Plata, Pinamar, Tandil, Bahía Blanca, Junín, Rosario, Paraná, Concordia y Gualeguaychú"></canvas>
+  <p class="mh">Salimos de Buenos Aires para todos lados</p>
+  <div class="mt"><h2 class="x"><span class="sw" id="mw">Punta del Este</span></h2><p id="mi"></p><a class="go" href="#hablemos" id="mgo">Cotizar este vuelo</a></div>
+</div></section>
+
+<section class="why" aria-label="Para qué volar">
+  <a href="#hablemos" data-q="ver mi casa desde arriba">Ver tu casa<span class="ph"><img src="assets/ventanilla.jpg" alt=""></span>desde arriba</a>
+  <a href="#hablemos" data-q="almorzar en el campo">Almorzar<span class="ph"><img src="assets/campo.jpg" alt="" style="object-position:55% 78%"></span>en el campo</a>
+  <a href="#hablemos" data-q="irme el fin de semana">Irte el finde<span class="ph"><img src="assets/plataforma.jpg" alt=""></span>sin manejar</a>
+  <a href="#hablemos" data-q="volar por primera vez">Volar por<span class="ph"><img src="assets/vuelo.jpg" alt="" style="object-position:50% 25%"></span>primera vez</a>
+</section>
+
+<section class="depth" id="avion"><div class="pin"><img src="assets/campo.jpg" alt="El Piper PA-28 de Avora en una pista de pasto"><h2 class="x">PA-28</h2><img src="assets/campo-avion.png" alt=""></div></section>
+<section class="door"><figure><img loading="lazy" decoding="async" src="assets/puerta.jpg" alt="La puerta abierta del Piper Cherokee" id="dp"></figure><div><p>Capaz te sorprende que todos subamos por la misma puerta. Sí, el piloto también.</p><small>Piper Cherokee, matrícula LV-JIZ.<br>Lugar para tres pasajeros y equipaje liviano.</small></div></section>
+
+<section class="msg" id="hablemos">
+  <form id="f">
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="fl">
+      <label class="all">Tu nombre<input name="n" autocomplete="given-name" required placeholder="¿Cómo te llamás?"></label>
+      <label>Origen<input name="o" list="lug" required value="Buenos Aires" autocomplete="off"></label>
+      <label>Destino<input name="d" list="lug" required placeholder="¿A dónde?" autocomplete="off"></label>
+      <label>Fecha<input name="f" type="date"></label>
+      <label>Pasajeros<select name="p"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <button class="send"><svg aria-hidden="true"><use href="#w"/></svg>Pedir cotización</button>
+    </div>
+    <datalist id="lug"></datalist>
+  </form>
+  <div class="end"><span>Avora, aviación privada. Buenos Aires, Argentina.</span><span>Los vuelos dependen del clima y de las condiciones operativas.</span></div>
+</section>
+</main>
+
+<script src="js/lenis.min.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const eo = t => 1 - (1 - t) ** 4, eio = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+let lenis = null;
+if (window.Lenis && !calm) lenis = new Lenis({lerp:.085, smoothWheel:true});
+
+/* letras que cambian una por una */
+function swap(el, text){
+  const make = t => t.split(" ").map(w => `<span class="wd">${[...w].map(c => `<span class="c"><i>${c}</i></span>`).join("")}</span>`).join(" ");
+  const put = () => { el.setAttribute("aria-label", text); el.innerHTML = make(text);
+    if (!calm) el.querySelectorAll("i").forEach((c, i) => c.animate([{transform:"translateY(115%)"}, {transform:"none"}], {duration:520, delay:i * 16, easing:"cubic-bezier(.16,1,.3,1)", fill:"backwards"})) };
+  const old = el.querySelectorAll("i");
+  if (calm || !old.length) return put();
+  let last; old.forEach((c, i) => last = c.animate([{transform:"none"}, {transform:"translateY(-115%)"}], {duration:240, delay:i * 9, easing:"cubic-bezier(.6,0,.9,.4)", fill:"forwards"}));
+  last.onfinish = put;
+}
+
+/* destinos: latitud, longitud, lado de la etiqueta */
+const BA = [-34.5,-58.55];
+const D = {"Punta del Este":[-34.86,-55.05,0],"Mar del Plata":[-37.95,-57.58,1],"Pinamar":[-37.1,-56.92,1],"Tandil":[-37.24,-59.23,-1],"Bahía Blanca":[-38.72,-62.17,0],"Junín":[-34.55,-60.93,-1],"Rosario":[-32.92,-60.78,-1],"Paraná":[-31.79,-60.48,-1],"Concordia":[-31.35,-58.12,2],"Gualeguaychú":[-33.01,-58.61,2]};
+const names = Object.keys(D);
+const rad = Math.PI / 180;
+const dist = ([a, b]) => 12742 * Math.asin(Math.sqrt(Math.sin((a - BA[0]) * rad / 2) ** 2 + Math.cos(BA[0] * rad) * Math.cos(a * rad) * Math.sin((b - BA[1]) * rad / 2) ** 2));
+const time = k => { const m = Math.round((k / 200 * 60 + 10) / 5) * 5; return m < 60 ? `${m} minutos` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` };
+
+/* ---------- portada: el logo se arma y es la ventana al video ---------- */
+const win = $(".win"), wedge = $(".wedge"), solid = $(".solid"), hero = $(".hero"), ht = $(".ht"), hn = $("#hn");
+const A = (x, y, s) => { const p = (a, b) => `${(x + a * s).toFixed(1)} ${(y + b * s).toFixed(1)}`; return `path("M${p(680,1)}L${p(555,1)}Q${p(475,1)} ${p(430,59)}L${p(113,463)}L${p(480,263)}L${p(341,602)}L${p(630,602)}Z")` };
+const B = (x, y, s) => { const p = (a, b) => `${(x + a * s).toFixed(1)} ${(y + b * s).toFixed(1)}`; return `path("M${p(1,602)}L${p(236,602)}L${p(427,323)}L${p(104,506)}Z")` };
+let t0 = performance.now(), done = false;
+let ready = false, W = innerWidth, H = innerHeight;
+function drawHero(now){
+  if (done) return;
+  /* se arma, se abre y ya estás adentro: 1,5 segundos en total */
+  const t = calm ? 9e3 : now - t0, h = hero.clientHeight, s0 = Math.min(W * (W < 800 ? .5 : .3), h * .42) / 680;
+  const bump = t > 430 ? Math.sin(cl((t - 430) / 240) * Math.PI) * .07 : 0, away = (1 - cl(t / 430) ** .6) * Math.max(W, h) * .55;
+  const z = eio(cl((t - 660) / 860)), fx = 556, fy = 300, far = Math.hypot(W, h) / 2 / 74;
+  let s = s0 * (1 + bump), x = W / 2 - 340 * s, y = h / 2 - 301 * s;
+  if (z > 0) { const S = s * Math.pow(far / s, z), px = mix(x + fx * s, W / 2, z), py = mix(y + fy * s, h / 2, z); s = S; x = px - fx * s; y = py - fy * s }
+  win.style.clipPath = solid.style.clipPath = A(x + away, y - away * .8, s); wedge.style.clipPath = B(x - away, y + away * .8, s);
+  solid.style.opacity = 1 - cl((t - 600) / 380);
+  if (t > 1180 && !ready) { ready = true; document.body.classList.add("on"); swap($("#hw"), names[0]) }
+  if (z >= 1) { done = true; win.style.clipPath = "none"; wedge.remove(); solid.remove() }
+}
+["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, () => { if (!done) t0 = Math.min(t0, performance.now() - 1000) }, {passive:true, once:true}));
+if (!calm) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const a = performance.now(); (function k(n){ const q = cl((n - a) / 1300); hn.textContent = "+" + Math.round(115 * eo(q)); if (q < 1) requestAnimationFrame(k) })(a) }, {threshold:.4}).observe(hn);
+
+/* ---------- maqueta en relieve ---------- */
+const cv = $("#mapa"), c = cv.getContext("2d"), maq = $(".maq");
+const g = (la, lo) => [(lo + 58.45) * .82, la + 35.15];
+function curve(pts, close){ const q = pts.map(p => g(...p)), out = [];   /* suaviza la línea de costa */
+  for (let i = 0; i < q.length - 1; i++) { const a = q[i - 1] || q[i], b = q[i], d = q[i + 1], e = q[i + 2] || d;
+    for (let k = 0; k < 6; k++) { const t = k / 6, u = t * t, v = u * t; out.push([0, 1].map(j => .5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * u + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * v))) } }
+  out.push(q[q.length - 1]); return close ? out.concat(close.map(p => g(...p))) : out }
+const ARG = curve([[-39.4,-62.08],[-39.1,-62.05],[-38.93,-62.25],[-38.76,-62.27],[-38.95,-61.85],[-38.99,-61.3],[-38.93,-60.7],[-38.82,-60.05],[-38.7,-59.4],[-38.57,-58.72],[-38.42,-58.25],[-38.27,-57.84],[-38.05,-57.54],[-37.75,-57.43],[-37.4,-57.1],[-37.1,-56.85],[-36.75,-56.68],[-36.4,-56.7],[-36.3,-56.8],[-36.32,-57.05],[-36.1,-57.33],[-35.8,-57.38],[-35.5,-57.18],[-35.27,-57.2],[-35.05,-57.5],[-34.85,-57.88],[-34.66,-58.3],[-34.52,-58.46],[-34.33,-58.5],[-34.15,-58.38],[-33.9,-58.5],[-33.6,-58.53],[-33.3,-58.55],[-33.05,-58.4],[-32.7,-58.2],[-32.3,-58.17],[-31.9,-58.2],[-31.5,-58.05],[-31.2,-57.97],[-30.7,-57.88]], [[-30.7,-63.7],[-39.4,-63.7]]);
+const URU = curve([[-30.7,-57.74],[-31.2,-57.86],[-31.5,-57.95],[-31.9,-58.07],[-32.3,-58.05],[-32.7,-58.08],[-33.05,-58.22],[-33.3,-58.38],[-33.6,-58.38],[-33.9,-58.36],[-34.08,-58.2],[-34.3,-57.95],[-34.47,-57.85],[-34.45,-57.5],[-34.5,-57.1],[-34.7,-56.7],[-34.88,-56.35],[-34.92,-56.12],[-34.85,-55.85],[-34.78,-55.5],[-34.88,-55.25],[-34.97,-54.95],[-34.85,-54.65],[-34.65,-54.15],[-34.4,-53.8],[-34.0,-53.55],[-33.75,-53.4]], [[-30.7,-53.4]]);
+const PAR = curve([[-34.3,-58.52],[-34.12,-58.98],[-33.9,-59.38],[-33.68,-59.66],[-33.33,-60.2],[-32.95,-60.6],[-32.5,-60.72],[-32.1,-60.62],[-31.72,-60.52],[-31.4,-60.1],[-31.05,-59.75],[-30.7,-59.62]]);
+const P28 = [[1.02,0],[.97,.07],[.8,.12],[.42,.15],[.34,.3],[.27,1.12],[.2,1.2],[-.06,1.2],[-.1,1.12],[-.14,.15],[-.5,.1],[-.8,.06],[-.82,.42],[-.88,.46],[-1.02,.45],[-1.05,.06],[-1.1,0]];
+const SH = P28.concat(P28.slice(1, -1).reverse().map(([a, b]) => [a, -b]));
+let yaw = 0, drag = 0, dragV = 0, sel = 0, born = 0, hot = [], mx = 0, smx = 0, manual = 0;
+function setSel(i){ if (i === sel && $("#mi").textContent) return; sel = i; const n = names[i], k = dist(D[n]); swap($("#mw"), n); $("#mi").textContent = `${Math.round(k)} km, ${time(k)} aprox.`; }
+function drawMap(now){
+  const r = maq.getBoundingClientRect(); if (r.top > H || r.bottom < 0) return;
+  if (!born && r.top < H * .45) born = now;
+  const p = calm ? .6 : cl((H * .6 - r.top) / (r.height - H * .4)), m = W < 800 || H > W, dpr = Math.min(W < 800 ? 1.6 : 2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(cv.clientHeight * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr) }
+  const h = cv.clientHeight; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, h);
+  smx += (mx - smx) * .05; if (!pd) { drag += dragV; dragV *= .94 }
+  const ph = mix(.12, m ? .74 : .98, eio(p)), th = mix(-.32, .24, p) + drag + smx * .1, D0 = 15, F = (m ? Math.min(W * 1.6, h * .8) : Math.min(W * 1.05, h * 1.66));
+  const cT = Math.cos(th), sT = Math.sin(th), cP = Math.cos(ph), sP = Math.sin(ph), ox = W * (m ? .49 : .66), oy = h * (m ? .42 : .48);
+  const pj = (X, Y, z = 0) => { const a = X * cT - Y * sT, b = X * sT + Y * cT, k = F / (D0 + b * sP - z * cP); return [ox + a * k, oy - (b * cP + z * sP) * k, k] };
+  const poly = (pts, z, close = true) => { c.beginPath(); pts.forEach((q, i) => { const s = pj(q[0], q[1], z); i ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]) }); close && c.closePath() };
+  const el = calm ? 9e3 : born ? now - born : 0, thick = .5 * eo(cl(el / 1100));
+  /* sombra, espesor y tapa */
+  c.fillStyle = "rgba(120,34,0,.22)"; [ARG, URU].forEach(q => { poly(q.map(([a, b]) => [a + .22, b - .22]), -thick); c.fill() });
+  for (let i = 0; i <= 14; i++) { const z = -thick * (1 - i / 14); c.fillStyle = i === 14 ? "#f6f2e8" : i % 7 === 3 ? "#0b4a61" : "#00364a"; [ARG, URU].forEach(q => { poly(q, z); c.fill() }) }
+  c.lineJoin = c.lineCap = "round"; poly(PAR, 0, false); c.strokeStyle = "#fa5603"; c.lineWidth = pj(0, 0)[2] * .055; c.stroke();
+  const o = g(...BA); hot = [];
+  const order = names.map((_, i) => i).sort((a, b) => (a === sel) - (b === sel));
+  order.forEach(i => {
+    const e = g(...D[names[i]]), L = Math.hypot(e[0] - o[0], e[1] - o[1]), on = i === sel, up = L * .23;
+    const grow = eo(cl((el - 500 - i * 70) / 1100)); if (!grow) return;
+    const at = t => [mix(o[0], e[0], t), mix(o[1], e[1], t), Math.sin(Math.PI * t) * up];
+    c.beginPath(); for (let k = 0; k <= 30; k++) { const q = at(k / 30 * grow), s = pj(q[0], q[1], 0); k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]) } c.strokeStyle = "rgba(0,54,74,.13)"; c.lineWidth = on ? 5 : 2.5; c.stroke();
+    c.beginPath(); for (let k = 0; k <= 40; k++) { const s = pj(...at(k / 40 * grow)); k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]) } c.strokeStyle = on ? "#00364a" : "rgba(0,54,74,.5)"; c.lineWidth = on ? 5 : 1.6; c.stroke();
+    /* avión con su sombra */
+    const k = grow < 1 ? grow : ((el - 1600) / (2600 + L * 900) + i * .13) % 1, q = at(k), hd = Math.atan2(e[1] - o[1], e[0] - o[0]), sz = (on ? .3 : .15) * cl(Math.min(k, 1 - k) * 9) * (m ? 1.35 : 1);
+    const sl = Math.cos(Math.PI * k) * Math.PI * up / L * .5, body = z => SH.map(([f, w]) => [q[0] + (f * Math.cos(hd) - w * Math.sin(hd)) * sz, q[1] + (f * Math.sin(hd) + w * Math.cos(hd)) * sz, z === null ? 0 : z + f * sz * sl]);
+    [[null, "rgba(0,54,74,.2)"], [q[2], "#00364a"]].forEach(([z, col]) => { c.beginPath(); body(z).forEach((v, n) => { const s = pj(...v); n ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]) }); c.closePath(); c.fillStyle = col; c.fill() });
+    const s = pj(e[0], e[1]), al = cl((grow - .75) * 4), side = D[names[i]][2], fs = (m ? 12.5 : 16) * (on ? 1.3 : 1); hot.push([s[0], s[1], i]);
+    c.globalAlpha = al; c.beginPath(); c.arc(s[0], s[1], on ? 8 : 4, 0, 7); c.fillStyle = "#00364a"; c.fill(); if (on) { c.beginPath(); c.arc(s[0], s[1], 3, 0, 7); c.fillStyle = "#fff"; c.fill() }
+    c.font = `${on ? 850 : 650} ${fs}px Archivo, sans-serif`; c.textAlign = "left";
+    const sea = side === 1; c.fillStyle = sea ? "#fff" : "#00364a"; const tw = c.measureText(names[i]).width; c.fillText(names[i], cl(s[0] + (side > 0 ? (side > 1 ? 20 : 13) : side < 0 ? -13 - tw : -tw / 2), 10, W - tw - 10), s[1] + (side ? fs * .35 : -14)); c.globalAlpha = 1;
+  });
+  const b = pj(o[0], o[1]); c.beginPath(); c.arc(b[0], b[1], 9, 0, 7); c.fillStyle = "#00364a"; c.fill(); c.beginPath(); c.arc(b[0], b[1], 3.5, 0, 7); c.fillStyle = "#fff"; c.fill();
+}
+let pd = false, px = 0, moved = 0;
+cv.addEventListener("pointerdown", e => { pd = true; px = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId) });
+cv.addEventListener("pointermove", e => { mx = e.clientX / W * 2 - 1; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  if (pd) { dragV = (e.clientX - px) * .004; drag += dragV; moved += Math.abs(e.clientX - px); px = e.clientX; return }
+  const n = hot.find(q => Math.hypot(q[0] - x, q[1] - y) < 34); if (n) { manual = performance.now(); setSel(n[2]) } });
+const up = e => { if (!pd) return; pd = false; if (moved < 6 && e.type === "pointerup") { const b = cv.getBoundingClientRect(), n = hot.map(q => [Math.hypot(q[0] - e.clientX + b.left, q[1] - e.clientY + b.top), q[2]]).sort((a, z) => a[0] - z[0])[0]; if (n && n[0] < 60) { manual = performance.now(); setSel(n[1]) } } };
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+setSel(0);
+let hi = 0;
+if (!calm) setInterval(() => { if (document.hidden) return;
+  if (scrollY < H * .4 && ready) { hi = (hi + 1) % names.length; swap($("#hw"), names[hi]) }
+  const r = maq.getBoundingClientRect(); if (r.top < H * .3 && r.bottom > H * .5 && performance.now() - manual > 5000 && performance.now() - born > 2000) setSel((sel + 1) % names.length);
+}, 1700);
+
+/* ---------- frase, filas, profundidad ---------- */
+const vp = $(".voz p"); vp.innerHTML = vp.textContent.split(" ").map(w => `<span>${w}</span>`).join(" "); const vs = $$(".voz p span");
+const rows = $$(".why a"), why = $(".why"), touch = matchMedia("(hover: none)").matches || W < 800;
+if (touch) why.classList.add("t");
+const act = i => rows.forEach((r, j) => r.classList.toggle("a", i === j)); act(0);
+rows.forEach((r, i) => { r.addEventListener("pointerenter", e => e.pointerType === "mouse" && act(i)); r.addEventListener("focus", () => act(i)) });
+let ly = scrollY;
+function frame(now){
+  if (lenis) lenis.raf(now);
+  drawHero(now); drawMap(now);
+  const v = vp.getBoundingClientRect(), k = (H * .8 - v.top) / (v.height + H * .15); vs.forEach((s, i) => s.classList.toggle("l", calm || i / vs.length < k));
+  if (touch) { const b = why.getBoundingClientRect(); if (b.top < H && b.bottom > 0) act(Math.round(cl((H * .5 - b.top - H * .1) / (b.height - H * .3)) * (rows.length - 1))) }
+  const d = $(".depth").getBoundingClientRect();
+  if (d.top < H && d.bottom > 0) { const q = calm ? 1 : cl((H * .5 - d.top) / (d.height - H * .5)), im = $$(".depth img"), sc = calm ? 1 : mix(1.14, 1, eo(q));
+    im.forEach(e => { e.style.transformOrigin = "50% 100%"; e.style.transform = `scale(${sc})` });
+    const f = W * .225, base = H - Math.max(H, W * 922 / 1122) * .58; $(".depth h2").style.transform = `translateY(${mix(base + f * .5, base - f * .5, eo(q))}px)` }
+  const f = $(".door").getBoundingClientRect(); if (!calm && f.top < H && f.bottom > 0) $("#dp").style.transform = `translateY(${-13 * cl((H - f.top) / (f.height + H))}%)`;
+  const y = scrollY; if (Math.abs(y - ly) > 3) $(".top").classList.toggle("hide", y > ly && y > H * .5); ly = y;
+  const over = (e, a = 0) => { const b = $(e).getBoundingClientRect(); return b.top + a <= 40 && b.bottom > 40 };
+  $(".top").classList.toggle("w", over(".msg") || over(".door figure") || over(".hero"));
+  $(".wa").classList.toggle("off", $("#hablemos").getBoundingClientRect().top < H * .5);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- mensaje ---------- */
+const f = $("#f"), say = $("#say"); let idea = "";
+$("#lug").append(...["Buenos Aires", ...names].map(n => new Option(n, n)));
+const hoy = new Date(); f.f.min = new Date(hoy - hoy.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const parts = () => { const d = f.f.value ? new Date(f.f.value + "T12:00").toLocaleDateString("es-AR", {day:"numeric", month:"long"}) : "", n = f.p.value;
+  return [["Hola Avora, soy "], [f.n.value.trim(), "tu nombre"], [". Quiero ir de "], [f.o.value.trim(), "origen"], [" a "], [f.d.value.trim(), "destino"], ...(d ? [[" el "], [d, ""]] : [[", con fecha a definir"]]), [n === "1" ? ". Viajo solo yo" : ". Somos "], ...(n === "1" ? [] : [[n, ""]]), ["."], ...(idea ? [[" La idea es " + idea + "."]] : []), [" ¿Cuánto me cotizás?"]] };
+const show = () => say.replaceChildren(...parts().map(([v, h]) => { if (h === undefined) return v; const e = document.createElement("em"); e.textContent = v || h; if (!v) e.className = "no"; return e }));
+f.addEventListener("input", show); show();
+f.addEventListener("submit", e => { e.preventDefault(); const u = "https://wa.me/5491128154087?text=" + encodeURIComponent(parts().map(p => p[0]).join("")); if (!open(u, "_blank")) location.href = u });
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = $(a.getAttribute("href")); e.preventDefault(); if (a.id === "mgo") f.d.value = names[sel]; if (a.dataset.q) idea = a.dataset.q; show(); lenis ? lenis.scrollTo(t, {duration:1.3}) : t.scrollIntoView({behavior:calm ? "auto" : "smooth"}) }));
+addEventListener("resize", () => { W = innerWidth; H = innerHeight; });
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
