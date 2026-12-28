@@ -37,6 +37,9 @@ export default {async fetch(req,env){
  if(!id||!await env.CARDS.get('session:'+id))return reply('Ingresá nuevamente al panel.',401);
  if(p!=='/api/create')return reply('Ruta inválida',404);
  const params=new URLSearchParams();
+ const destination=data?.destino??'paseo';
+ if(!['paseo','isla','punta'].includes(destination))return reply('Elegí un destino válido.',400);
+ params.set('destino',destination);
  for(const [k,n] of Object.entries({para:32,de:50,mensaje:240})){
  if(typeof data?.[k]!=='string'||!data[k].trim()||data[k].length>n)return reply('Revisá los campos.',400);
  params.set(k,data[k].trim())}
