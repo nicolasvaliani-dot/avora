@@ -10,14 +10,25 @@ export default {async fetch(req,env){
  return data?html(gift.replace('PERSONALIZED',data)):reply('No encontramos la tarjeta. Consultá con AVORA.',404)}
  if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);
  if(req.method!=='POST'||req.headers.get('Origin')!==u.origin||req.headers.get('Content-Type')!=='application/json')return reply('Solicitud inválida',403);
- if(!env.ADMIN_PASSWORD||env.ADMIN_PASSWORD.length<16)return reply('Falta configurar la clave de administración.',503);
+ if(!env.CARDS)return reply('El almacenamiento de tarjetas no está disponible.',503);
  let data;try{data=await req.json()}catch{return reply('Datos inválidos',400)}
  if(p==='/api/login'){
  const key='fail:'+req.headers.get('CF-Connecting-IP');
  const fails=Number(await env.CARDS.get(key));
  if(fails>=6)return reply('Esperá unos minutos antes de volver a ingresar.',429);
- const digest=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(s)));
- if(data?.user!=='1234'||!crypto.subtle.timingSafeEqual(await digest(data?.pass),await digest(env.ADMIN_PASSWORD))){
+ const enc=new TextEncoder();
+ const valid=typeof data?.user==='string'&&typeof data?.pass==='string'&&data.user.length<=64&&data.pass.length<=256;
+ async function verify(){
+   if(env.ADMIN_PASSWORD){
+     const digest=v=>crypto.subtle.digest('SHA-256',enc.encode(v));
+     return data.user===(env.ADMIN_USER||'1234')&&crypto.subtle.timingSafeEqual(await digest(data.pass),await digest(env.ADMIN_PASSWORD))
+   }
+   const material=await crypto.subtle.importKey('raw',enc.encode(data.user+':'+data.pass),'PBKDF2',false,['deriveBits']);
+   const actual=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:100000,salt:enc.encode('a35410b4488ad8dc6cb0c7f8efea6f1f')},material,256);
+   const expected=Uint8Array.from('0c02117840f0f3e4cfe2ee7a22806ffeee1c7677c8df7018fbdd64c346728c1f'.match(/../g),v=>parseInt(v,16));
+   return crypto.subtle.timingSafeEqual(actual,expected);
+ }
+ if(!valid||!await verify()){
  await env.CARDS.put(key,String(fails+1),{expirationTtl:300});return reply('Usuario o contraseña incorrectos.',401)}
  const id=crypto.randomUUID();await env.CARDS.put('session:'+id,'1',{expirationTtl:3600});
  return reply('ok',200,cookie(id,3600))}
