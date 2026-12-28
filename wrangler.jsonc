@@ -1,0 +1,11 @@
+{
+  "name": "avora",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/admin", "/admin/*", "/regalo/*", "/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "CARDS" }]
+}
