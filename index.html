@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}img,video,canvas{display:block}
 
 <section class="voz"><p>¿Una vuelta por Buenos Aires o un fin de semana en la costa? Elegí el destino y coordinamos el vuelo con vos.</p></section>
 
-<section class="hrs"><b class="x" id="hn">+115</b><span>horas en el aire, y sumando.</span></section>
+<section class="hrs"><b class="x" id="hn">+115</b><span>operaciones completadas</span></section>
 
 <section class="maq" id="destinos"><div class="pin">
   <canvas id="mapa" role="img" aria-label="Maqueta de la región con rutas desde Buenos Aires a Punta del Este, Mar del Plata, Pinamar, Tandil, Bahía Blanca, Junín, Rosario, Paraná, Concordia y Gualeguaychú"></canvas>
@@ -202,7 +202,21 @@ function drawHero(now){
   if (z >= 1) { done = true; win.style.clipPath = "none"; wedge.remove(); solid.remove() }
 }
 ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, () => { if (!done) t0 = Math.min(t0, performance.now() - 1000) }, {passive:true, once:true}));
-if (!calm) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const a = performance.now(); (function k(n){ const q = cl((n - a) / 1300); hn.textContent = "+" + Math.round(115 * eo(q)); if (q < 1) requestAnimationFrame(k) })(a) }, {threshold:.4}).observe(hn);
+if (!calm && "IntersectionObserver" in window) {
+  const total = Number(hn.textContent);
+  hn.textContent = "+0";
+  new IntersectionObserver(([entry], observer) => {
+    if (entry.intersectionRatio < .4) return;
+    observer.disconnect();
+    const start = performance.now() + 150;
+    function count(now) {
+      const progress = cl((now - start) / 1300);
+      hn.textContent = "+" + Math.round(total * eo(progress));
+      if (progress < 1) requestAnimationFrame(count);
+    }
+    requestAnimationFrame(count);
+  }, {threshold:.4}).observe(hn);
+}
 
 /* ---------- maqueta en relieve ---------- */
 const cv = $("#mapa"), c = cv.getContext("2d"), maq = $(".maq");
