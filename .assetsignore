@@ -7,3 +7,4 @@ node_modules/
 wrangler.*
 worker.js
 templates.js
+_worker.js
